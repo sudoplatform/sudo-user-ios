@@ -12,7 +12,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/sudoplatform/sudo-logging-ios", from: "3.0.0"),
         .package(url: "https://github.com/sudoplatform/sudo-key-manager-ios", from: "5.0.0"),
-        .package(url: "https://github.com/sudoplatform/sudo-config-manager-ios", from: "6.0.0"),
+        .package(url: "https://github.com/sudoplatform/sudo-config-manager-ios", from: "6.0.1"),
         .package(url: "https://github.com/aws-amplify/amplify-swift", from: "2.49.1"),
     ],
     targets: [

@@ -171,12 +171,12 @@ actor DefaultAuthenticationWorker: AuthenticationWorker {
 
     func signOut() async throws {
         let signOutResult = await authPlugin.signOut()
-        try processSignOutResult(signOutResult)
+        try await processSignOutResult(signOutResult)
     }
 
     func signOutLocally() async throws {
         let signOutResult = await authPlugin.signOut()
-        try processSignOutResult(signOutResult, localOnly: true)
+        try await processSignOutResult(signOutResult, localOnly: true)
     }
 
     func presentFederatedSignInUI(
@@ -236,7 +236,7 @@ actor DefaultAuthenticationWorker: AuthenticationWorker {
     func presentFederatedSignOutUI(presentationAnchor: ASPresentationAnchor) async throws {
         let options = AuthSignOutRequest.Options(presentationAnchor: presentationAnchor)
         let signOutResult = await authPlugin.signOut(options: options)
-        try processSignOutResult(signOutResult)
+        try await processSignOutResult(signOutResult)
     }
 
     // MARK: - Helpers
@@ -289,7 +289,7 @@ actor DefaultAuthenticationWorker: AuthenticationWorker {
         }
     }
 
-    func processSignOutResult(_ result: AuthSignOutResult, localOnly: Bool = false) throws {
+    func processSignOutResult(_ result: AuthSignOutResult, localOnly: Bool = false) async throws {
         guard let signOutResult = result as? AWSCognitoSignOutResult else {
             throw SudoUserClientError.fatalError(description: "Unexpected result type returned from sign out")
         }
@@ -297,6 +297,13 @@ actor DefaultAuthenticationWorker: AuthenticationWorker {
         case .complete:
             return
         case .failed(let error):
+            // A sign in that fails partway through (e.g. the challenge response is rejected) leaves Amplify in a
+            // signing in state, from which it rejects sign out as an invalid state. No user is signed in and the
+            // next sign in cancels the interrupted attempt, so treat this as already signed out.
+            if case .invalidState = error, (try? await getIsSignedIn()) == false {
+                logger.debug("Sign out skipped as no user is signed in: \(error.errorDescription)")
+                return
+            }
             let transformedError = errorTransformer.transform(error)
             throw transformedError
         case .partial(let revokeTokenError, let globalSignOutError, let hostedUIError):

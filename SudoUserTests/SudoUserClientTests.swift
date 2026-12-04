@@ -28,13 +28,11 @@ class SudoUserClientTests: XCTestCase {
             "refreshTokenLifetime": 10,
             "identityPoolId": "us-west-2:63c3cc9d-aa5a-4b02-a61e-4c17a87c8313",
             "apiUrl": "https://2ybgaxwnsbhm7jtbfxa2lhksb4.appsync-api.us-west-2.amazonaws.com/graphql",
-            "apiKey": "da2-ch4vbuirebdd5juckl3ghf5zh4",
             "registrationMethods": ["TEST", "DEVICE_CHECK", "SAFETY_NET"]
         ],
         "sudoService": [
             "region": "us-west-2",
             "apiUrl": "https://2ybgaxwnsbhm7jtbfxa2lhksb4.appsync-api.us-west-2.amazonaws.com/graphql",
-            "apiKey": "da2-ch4vbuirebdd5juckl3ghf5zh4"
         ],
         "federatedSignIn": [
             "appClientId": "2hrq71fef6fu4bcgnme4qp9qqg",
@@ -93,7 +91,6 @@ class SudoUserClientTests: XCTestCase {
                     "clientId": "4lqrlghcsb95q0a2gc0cc1d0p0",
                     "identityPoolId": "us-west-2:63c3cc9d-aa5a-4b02-a61e-4c17a87c8313",
                     "apiUrl": "https://2ybgaxwnsbhm7jtbfxa2lhksb4.appsync-api.us-west-2.amazonaws.com/graphql",
-                    "apiKey": "da2-ch4vbuirebdd5juckl3ghf5zh4"
                 ]
             ],
             keyNamespace: "ids"

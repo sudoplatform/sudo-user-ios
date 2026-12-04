@@ -33,3 +33,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 }
+
+/// Required by the UIScene life cycle. The window is created from the storyboard named in Info.plist.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
+    var window: UIWindow?
+}

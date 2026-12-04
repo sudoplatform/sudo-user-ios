@@ -57,17 +57,23 @@ class AWSAuthPluginAdapterMock: AWSCognitoAuthPluginAdapter {
         NSError(domain: "confirmSignInResult data not set", code: 0, userInfo: nil)
     )
 
+    // Called before confirmSignIn returns, e.g. to mark the session as signed in
+    var confirmSignInHandler: (() -> Void)?
+
     func confirmSignIn(
         challengeResponse: String,
         options: AuthConfirmSignInRequest.Options?
     ) async throws -> AuthSignInResult {
-        try confirmSignInResult.get()
+        confirmSignInHandler?()
+        return try confirmSignInResult.get()
     }
 
     // MARK: - signOut
-    var signOutResult: MockAuthSignOutResult = .init()
+    var signOutResult: AuthSignOutResult = AWSCognitoSignOutResult.complete
+    var signOutCallCount = 0
 
     func signOut(options: AuthSignOutRequest.Options?) async -> AuthSignOutResult {
+        signOutCallCount += 1
         return signOutResult
     }
 
@@ -95,8 +101,6 @@ final class MockAuthUser: AuthUser {
         self.userId = userId
     }
 }
-
-struct MockAuthSignOutResult: AuthSignOutResult, Sendable { }
 
 extension AuthSignInResult {
     static func mockSignedIn() -> AuthSignInResult {

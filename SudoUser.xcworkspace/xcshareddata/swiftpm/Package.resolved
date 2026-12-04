@@ -1,5 +1,5 @@
 {
-  "originHash" : "dc9547a3fb6cef1e82c5683751ca5dbd359382577a0c95f4384f651bb9c73255",
+  "originHash" : "78ee71a892ced92768288a79aed4e417ec804cbbf0429f5e8291bb988763c68e",
   "pins" : [
     {
       "identity" : "amplify-swift",
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sudoplatform/sudo-config-manager-ios",
       "state" : {
-        "revision" : "be648e9824a40f177f6998b379d1225e58ae53e1",
-        "version" : "6.0.0"
+        "revision" : "65e3aff3779e9bfb061444a771e39c4a1c144b5c",
+        "version" : "6.0.1"
       }
     },
     {
